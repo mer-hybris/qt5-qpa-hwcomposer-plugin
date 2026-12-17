@@ -34,7 +34,13 @@ QT += core-private gui-private dbus
 
 equals(QT_MAJOR_VERSION, 5) {
     versionAtLeast(QT_MINOR_VERSION, 8) {
-        QT += egl_support-private waylandcompositor-private fontdatabase_support-private eventdispatcher_support-private theme_support-private
+        QT += egl_support-private fontdatabase_support-private eventdispatcher_support-private theme_support-private
+        qtHaveModule(waylandcompositor-private) {
+            QT += waylandcompositor-private
+        } else {
+            QT += compositor-private
+            QMAKE_USE_PRIVATE += fontconfig
+        }
     } else {
         QT += compositor-private platformsupport-private
     }
